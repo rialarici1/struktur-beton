@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Struktur Beton Immersive</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#16233a;
+color:white;
+overflow:hidden;
+}
+
+.header{
+height:50px;
+background:#0e1625;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 15px;
+border-bottom:2px solid orange;
+}
+
+.title{
+font-weight:bold;
+font-size:18px;
+}
+
+.buttons button{
+margin-left:5px;
+padding:8px 12px;
+border:none;
+border-radius:6px;
+color:white;
+cursor:pointer;
+font-weight:bold;
+}
+
+.blue{background:#1f75ff;}
+.green{background:#18a558;}
+.purple{background:#7d3cff;}
+
+.main{
+display:flex;
+height:calc(100vh - 50px);
+}
+
+.scene{
+flex:1;
+position:relative;
+}
+
+.panel{
+width:340px;
+background:#0f1a2e;
+padding:15px;
+overflow:auto;
+}
+
+.card{
+background:#172742;
+border-radius:10px;
+padding:12px;
+margin-bottom:10px;
+}
+
+h3{
+margin-bottom:10px;
+}
+
+.beam{
+position:absolute;
+width:450px;
+height:60px;
+background:#8d8d8d;
+top:45%;
+left:50%;
+transform:translate(-50%,-50%);
+border-radius:6px;
+box-shadow:0 0 20px rgba(255,255,255,.2);
+}
+
+.rebar{
+position:absolute;
+width:430px;
+height:8px;
+background:#ff6500;
+bottom:8px;
+left:10px;
+border-radius:4px;
+}
+
+.support{
+position:absolute;
+width:40px;
+height:70px;
+background:#1f75ff;
+bottom:-70px;
+}
+
+.left-support{
+left:30px;
+}
+
+.right-support{
+right:30px;
+}
+
+.load{
+position:absolute;
+width:60px;
+height:60px;
+background:red;
+top:-100px;
+left:195px;
+border-radius:10px;
+transition:.5s;
+}
+
+.load:after{
+content:"";
+position:absolute;
+width:6px;
+height:40px;
+background:white;
+left:27px;
+top:60px;
+}
+
+.crack{
+position:absolute;
+font-size:40px;
+color:red;
+top:10px;
+right:40%;
+display:none;
+}
+
+.label{
+position:absolute;
+background:rgba(0,0,0,.6);
+padding:6px 10px;
+border-radius:8px;
+font-size:12px;
+}
+
+.l1{
+top:25%;
+left:58%;
+}
+
+.l2{
+top:62%;
+left:55%;
+}
+
+.l3{
+top:76%;
+left:63%;
+}
+
+.result{
+margin-top:10px;
+padding:10px;
+background:#243653;
+border-radius:8px;
+}
+
+.score{
+color:#ffd700;
+font-weight:bold;
+font-size:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+<div class="title">
+STRUKTUR BETON IMMERSIVE
+</div>
+
+<div class="buttons">
+
+<button class="blue" onclick="simulasiBeban()">
+Simulasi Beban
+</button>
+
+<button class="green" onclick="ubahTulangan()">
+Ganti Tulangan
+</button>
+
+<button class="purple" onclick="window.open('https://copilot.microsoft.com')">
+AI Assistant
+</button>
+
+</div>
+
+</div>
+
+<div class="main">
+
+<div class="scene">
+
+<div class="beam" id="beam">
+
+<div class="rebar" id="rebar"></div>
+
+<div class="support left-support"></div>
+
+<div class="support right-support"></div>
+
+<div class="load" id="load"></div>
+
+<div class="crack" id="crack">⚡</div>
+
+</div>
+
+<div class="label l1">[1] Beban Terpusat</div>
+
+<div class="label l2">[2] Balok Beton Bertulang</div>
+
+<div class="label l3">[3] Tulangan Tarik</div>
+
+</div>
+
+<div class="panel">
+
+<div class="card">
+
+<h3>MISI PEMBELAJARAN</h3>
+
+<p>
+Analisis perilaku balok beton bertulang terhadap pembebanan.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>INTERAKSI</h3>
+
+<button onclick="bebanRingan()">Beban Ringan</button>
+<button onclick="bebanSedang()">Beban Sedang</button>
+<button onclick="bebanBerat()">Beban Berat</button>
+
+<div id="infoBeban" class="result">
+Pilih jenis beban.
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>JUMLAH TULANGAN</h3>
+
+<button onclick="tulangan('2D13')">2D13</button>
+<button onclick="tulangan('4D13')">4D13</button>
+<button onclick="tulangan('6D13')">6D13</button>
+
+<div id="infoTulangan" class="result">
+Pilih jumlah tulangan.
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>KUIS</h3>
+
+<p>
+Jenis keruntuhan yang paling diharapkan pada balok beton bertulang?
+</p>
+
+<button onclick="benar()">Lentur</button>
+<button onclick="salah()">Geser</button>
+<button onclick="salah()">Torsi</button>
+
+<div id="kuis" class="result">
+Jawab pertanyaan.
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="score" id="score">
+SKOR : 0%
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let skor=0;
+
+function updateSkor(){
+document.getElementById('score').innerHTML=
+"SKOR : "+skor+"%";
+}
+
+function bebanRingan(){
+document.getElementById("load").style.top="-90px";
+document.getElementById("crack").style.display="none";
+
+document.getElementById("infoBeban").innerHTML=
+"Balok masih dalam kondisi elastis.";
+
+skor=25;
+updateSkor();
+}
+
+function bebanSedang(){
+document.getElementById("load").style.top="-60px";
+
+document.getElementById("infoBeban").innerHTML=
+"Muncul retak lentur awal.";
+
+document.getElementById("crack").style.display="block";
+
+skor=50;
+updateSkor();
+}
+
+function bebanBerat(){
+document.getElementById("load").style.top="-20px";
+
+document.getElementById("infoBeban").innerHTML=
+"Balok mendekati kapasitas ultimit.";
+
+document.getElementById("crack").style.display="block";
+
+skor=75;
+updateSkor();
+}
+
+function tulangan(nilai){
+
+document.getElementById("infoTulangan").innerHTML=
+"Tulangan terpilih : "+nilai;
+
+}
+
+function benar(){
+
+document.getElementById("kuis").innerHTML=
+"✅ Benar. Keruntuhan lentur lebih dikehendaki karena memberikan peringatan sebelum runtuh.";
+
+skor=100;
+updateSkor();
+}
+
+function salah(){
+
+document.getElementById("kuis").innerHTML=
+"❌ Kurang tepat. Pelajari kembali perilaku balok beton.";
+
+}
+
+function simulasiBeban(){
+alert("Gunakan menu Interaksi untuk memilih beban.");
+}
+
+function ubahTulangan(){
+alert("Gunakan menu Jumlah Tulangan.");
+}
+
+</script>
+
+</body>
+</html>
